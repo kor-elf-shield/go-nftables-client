@@ -1,18 +1,18 @@
-package nft
+package family
 
 import "fmt"
 
-type FamilyType int8
+type Type int8
 
 const (
-	IP FamilyType = iota + 1
+	IP Type = iota + 1
 	IP6
 	INET
 	ARP
 	BRIDGE
 )
 
-func (f FamilyType) String() string {
+func (f Type) String() string {
 	switch f {
 	case IP:
 		return "ip"

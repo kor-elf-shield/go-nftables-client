@@ -1,4 +1,4 @@
-package nft
+package command
 
 import (
 	"errors"
@@ -7,19 +7,6 @@ import (
 	"regexp"
 	"strings"
 )
-
-func executeCommand(name string, arg ...string) error {
-	cmd := exec.Command(name, arg...)
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		if len(out) > 0 {
-			return errors.New(string(out))
-		}
-		return err
-	}
-
-	return nil
-}
 
 func checkingNFT(path string) error {
 	if path == "" {
