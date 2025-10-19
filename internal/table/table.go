@@ -5,6 +5,7 @@ import (
 	"git.kor-elf.net/kor-elf-shield/go-nftables-client/internal/command"
 )
 
+// API for working with tables.
 type API interface {
 	// AddTable adds a new table.
 	//
