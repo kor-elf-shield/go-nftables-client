@@ -17,6 +17,12 @@ type NFT interface {
 	// This command is equivalent to:
 	//     nft add table (ip|ip6|inet|arp|bridge) {name}
 	AddTable(family FamilyType, name string) error
+
+	// DeleteTable deletes a table.
+	//
+	// This command is equivalent to:
+	//     nft delete table (ip|ip6|inet|arp|bridge) {name}
+	DeleteTable(family FamilyType, name string) error
 }
 
 type nft struct {
@@ -55,5 +61,10 @@ func (n *nft) Clear() error {
 
 func (n *nft) AddTable(family FamilyType, name string) error {
 	args := []string{"add", "table", family.String(), name}
+	return executeCommand(n.path, args...)
+}
+
+func (n *nft) DeleteTable(family FamilyType, name string) error {
+	args := []string{"delete", "table", family.String(), name}
 	return executeCommand(n.path, args...)
 }
