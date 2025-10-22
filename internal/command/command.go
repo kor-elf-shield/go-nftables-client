@@ -6,7 +6,10 @@ import (
 )
 
 type NFT interface {
+	// Run nft command.
 	Run(arg ...string) error
+
+	// RunWithOutput Run nft command with output.
 	RunWithOutput(arg ...string) (string, error)
 }
 
