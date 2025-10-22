@@ -90,7 +90,7 @@ func (n *nft) Version() (Version, error) {
 	vers := ""
 	opts := make(map[string]string)
 
-	lines := regexp.MustCompile("\r?\n").Split(strings.TrimSpace(string(out)), -1)
+	lines := regexp.MustCompile("\r?\n").Split(strings.TrimSpace(out), -1)
 	for index, line := range lines {
 		line = strings.TrimSpace(line)
 
