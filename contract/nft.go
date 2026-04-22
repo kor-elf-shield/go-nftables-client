@@ -8,6 +8,9 @@ type NFT interface {
 	// You can execute your raw request.
 	Command() Command
 
+	// ExecuteBatch executes a batch of commands.
+	ExecuteBatch(batch Batch) error
+
 	// Clear clears all rules.
 	//
 	// This command is equivalent to:
