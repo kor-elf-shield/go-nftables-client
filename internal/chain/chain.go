@@ -5,6 +5,7 @@ import (
 	"git.kor-elf.net/kor-elf-shield/go-nftables-client/contract"
 	"git.kor-elf.net/kor-elf-shield/go-nftables-client/contract/nft"
 	"git.kor-elf.net/kor-elf-shield/go-nftables-client/family"
+	nftCommand "git.kor-elf.net/kor-elf-shield/go-nftables-client/internal/pkg/nft"
 )
 
 type chain struct {
@@ -18,26 +19,26 @@ func New(command contract.Command) nft.Chain {
 }
 
 func (c *chain) Add(family family.Type, tableName string, chainName string, baseChain chain2.ChainOptions) error {
-	args := []string{"add", "chain", family.String(), tableName, chainName, baseChain.String()}
+	args := nftCommand.ChainAdd(family, tableName, chainName, baseChain)
 	return c.command.Run(args...)
 }
 
 func (c *chain) Create(family family.Type, tableName string, chainName string, baseChain chain2.ChainOptions) error {
-	args := []string{"create", "chain", family.String(), tableName, chainName, baseChain.String()}
+	args := nftCommand.ChainCreate(family, tableName, chainName, baseChain)
 	return c.command.Run(args...)
 }
 
 func (c *chain) Delete(family family.Type, tableName string, chainName string) error {
-	args := []string{"delete", "chain", family.String(), tableName, chainName}
+	args := nftCommand.ChainDelete(family, tableName, chainName)
 	return c.command.Run(args...)
 }
 
 func (c *chain) Clear(family family.Type, tableName string, chainName string) error {
-	args := []string{"flush", "chain", family.String(), tableName, chainName}
+	args := nftCommand.ChainClear(family, tableName, chainName)
 	return c.command.Run(args...)
 }
 
 func (c *chain) Rename(family family.Type, tableName string, oldChainName string, newChainName string) error {
-	args := []string{"rename", "chain", family.String(), tableName, oldChainName, newChainName}
+	args := nftCommand.ChainRename(family, tableName, oldChainName, newChainName)
 	return c.command.Run(args...)
 }
