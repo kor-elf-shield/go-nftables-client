@@ -8,6 +8,9 @@ type NFT interface {
 	// You can execute your raw request.
 	Command() Command
 
+	// ExecuteBatchAfterCheck executes a batch of commands after checking the validity of the batch.
+	ExecuteBatchAfterCheck(batch Batch) error
+
 	// ExecuteBatch executes a batch of commands.
 	ExecuteBatch(batch Batch) error
 
